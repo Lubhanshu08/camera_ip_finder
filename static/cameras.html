@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2d"><title>Camera Finder | Camera contact sheet</title><link rel="stylesheet" href="/style.css"><script src="/cameras.js" defer></script></head>
+<body class="gallery-page">
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Camera Finder home"><span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span>Camera Finder<small>NETWORK CONSOLE</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace navigation"><a href="/#discovery" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Device discovery</a><a href="/#live-view" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Live monitor</a><a href="/#connection" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16M2 8h6m1 8h6m1-5h6"/></svg>Connection settings</a><a href="/cameras" class="nav-item gallery-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>Camera contact sheet</a></nav>
+  <div class="sidebar-note"><span class="local-label">LOCAL WORKSPACE</span><p>Your network.<br>Your control.</p><small>Camera credentials stay off disk.</small></div>
+</aside>
+<div class="app-shell">
+<header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Camera contact sheet</strong></div><span class="local-badge">Local application</span></header>
+<main>
+<div class="page-heading"><div><p class="eyebrow">VISUAL DISCOVERY</p><h1>Camera contact sheet</h1><p>One frame from every reachable camera. Know which view belongs to which IP.</p></div><a class="button secondary" href="/">Live monitor</a></div>
+<section class="panel">
+<div class="panel-heading"><div><h2>Scan and capture</h2><p>Checks addresses .1 through .255 using the stream settings below.</p></div><span class="tag">SINGLE FRAME</span></div>
+<form id="capture-form" class="panel-body">
+<div class="capture-fields"><label>Subnet prefix<input id="subnet" required value="192.168.20" placeholder="192.168.20" aria-describedby="subnet-help"></label><label>Protocol<select id="capture-protocol"><option value="rtsp">RTSP</option><option value="rtsps">RTSPS (TLS)</option></select></label><label>Stream ports<input id="capture-ports" required value="554" placeholder="554, 8554"></label></div>
+<p id="subnet-help" class="hint">Example: 192.168.20 scans 192.168.20.1 through 192.168.20.255. Use networks you are authorized to manage.</p>
+<label>Stream path<input id="capture-path" required value="/avstream/channel=1/stream=0.sdp"></label>
+<div class="presets"><button type="button" data-path="/avstream/channel=1/stream=0.sdp">AV stream</button><button type="button" data-path="/ch01.264?dev=1">CH01 / dev 1</button><button type="button" data-path="/ch01.264">CH01</button><button type="button" data-path="/ch01_sub.26">CH01 sub .26</button><button type="button" data-path="/ch01_sub.264">CH01 sub .264</button><button type="button" data-path="/Streaming/Channels/101">Hikvision</button><button type="button" data-path="/cam/realmonitor?channel=1&subtype=0">Dahua</button><button type="button" data-path="/stream1">Stream 1</button></div>
+<div class="pair"><label>Shared username<input id="capture-user" autocomplete="off" placeholder="Camera username"></label><label>Shared password<input id="capture-password" type="password" autocomplete="off" placeholder="Camera password"></label></div>
+<p class="hint">These credentials and this path are used for each camera. Cameras with different settings can be checked in another scan. Passwords are not saved.</p>
+<div class="actions"><button id="capture-start">Scan 255 addresses</button><button id="capture-stop" type="button" class="secondary" disabled>Stop scan</button><button id="capture-resume" type="button" class="secondary" hidden>Reconnect to scan</button></div>
+<div id="capture-error" class="error" role="alert"></div>
+</form>
+</section>
+<section class="contact-results" aria-label="Camera snapshots">
+<div class="contact-toolbar"><div><h2>Captured cameras <span id="captured-count" class="pill">0</span></h2><p id="capture-status" role="status">Ready to scan</p></div><div class="contact-filters"><label class="check-label"><input type="checkbox" id="show-failed">Show unsuccessful addresses</label><label class="search-label"><span class="sr-only">Filter by IP address</span><input id="camera-filter" type="search" placeholder="Filter by IP address"></label></div></div>
+<div class="progress-label"><span id="capture-count">0 / 255 addresses checked</span><span id="failure-count">0 without a snapshot</span></div><progress id="capture-progress" value="0" max="255"></progress>
+<p class="hint">Snapshots appear as cameras respond. Four cameras are processed at a time. Images remain in memory until the next scan or server restart.</p>
+<div id="capture-empty" class="panel empty"><strong>Your camera views will appear here</strong><span>Enter the shared stream settings above and start a scan.</span></div>
+<div id="contact-grid" class="contact-grid"></div>
+</section>
+<dialog id="snapshot-dialog"><div class="dialog-heading"><strong id="snapshot-title">Camera snapshot</strong><button id="snapshot-close" type="button" class="secondary">Close</button></div><img id="snapshot-image" alt="Captured camera frame"><div class="dialog-footer"><span id="snapshot-time"></span><a id="snapshot-download" class="button secondary" download>Save frame</a></div></dialog>
+<footer><span>Camera Finder / Visual camera identification</span><span>Snapshots, not continuous live streams</span></footer>
+</main></div></body></html>
